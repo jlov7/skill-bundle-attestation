@@ -19,7 +19,7 @@
 
 Run:
 ```bash
-rsync -a --delete /Users/jasonlovell/AI/White\ Papers/SBA/mutants/ /Users/jasonlovell/AI/White\ Papers/SBA/.worktrees/mutmut-killrate/mutants/
+rsync -a --delete ./mutants/ ./.worktrees/mutmut-killrate/mutants/
 ```
 Expected: `mutants/*.meta` present in worktree.
 
@@ -142,7 +142,7 @@ Expected: pass (kill rate and survivors within thresholds).
 
 Run:
 ```bash
-PYTHON="/Users/jasonlovell/AI/White Papers/SBA/.venv/bin/python" make verify
+PYTHON="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" make verify
 ```
 Expected: all checks pass.
 
